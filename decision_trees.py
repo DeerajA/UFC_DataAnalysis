@@ -30,8 +30,13 @@ final_thresholds = []
 #-- Finds the best column to split and the best threshold to split it at from a dataset
 def find_best_split(features, target):
     best_thresholds = []
+    
     #-- Used for spliting one column/feature
+    "features_col -> [array([1, 5, 6, 1, 9, 4, 4, 4, 7, 2]), array([8, 3, 2, 7, 3, 8, 4, 6, 3, 7]), array([5, 7, 6, 3, 8, 2, 7, 7, 0, 5])]"
     features_col = []
+    
+    #-- Runs 3 times because there are 3 columns
+    #-- This for loop finds every single split and how good it is
     for num_features in range(len(features[0])):
         left_index_node = []
         right_index_node = []
@@ -65,9 +70,11 @@ def find_best_split(features, target):
             right_gini = 1 - (right_p1**2 + (1-right_p1)**2)
 
             #-- Add the left and the right together while accounting for the overall size of each node
+            '''If the split from threshold happens, this is how good that split is'''
             threshold_gini.append(float(((len(left_index_node)/len(col)) * left_gini) + ((len(right_index_node)/len(col)) * right_gini)))
         
         #-- Kill switch for when the leaf node has been found
+        #-- if threshold_gini == 0 then it is the perfect split so no need to go further
         if not threshold_gini or min(threshold_gini) == 0:
             return
 
