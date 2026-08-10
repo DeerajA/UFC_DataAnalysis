@@ -1,1 +1,4 @@
 pandas
+numpy
+random
+scikit-learn
